@@ -1,0 +1,2 @@
+/* Original Lab 07 exercise by Mai Thi Thuy Duyen: 7.7 */
+.product-floats::after{content:'';display:table;clear:both}.product-float{float:left;width:calc(25% - 12px);margin:6px;padding:9px;background:#fff;border:1px solid #ead7c0;box-shadow:2px 3px 0 #c7af91}.product-art{height:76px;display:grid;place-items:center;font-size:35px;background:#f2c6ca;color:#945d86}.product-float:nth-child(2n) .product-art{background:#bcd2d5}.product-float b,.product-float small{display:block}.product-float small{font-size:10px}@media(max-width:600px){.product-float{width:calc(50% - 12px)}}

@@ -1,0 +1,2 @@
+/* Original Lab 07 exercise by Mai Thi Thuy Duyen: 7.2 */
+.relative-line{display:flex;gap:15px;margin:30px 0 50px}.relative-line>div{background:#f4bfbe;padding:22px;text-align:center;border:2px dashed #af658c;min-width:100px}.relative-line .shifted{position:relative;top:26px;left:12px;background:#f2d17b}

@@ -1,0 +1,2 @@
+/* Original Lab 07 exercise by Mai Thi Thuy Duyen: 7.12 */
+.responsive-demo header{background:#9dc1bb;text-align:center;padding:20px;font-weight:900;letter-spacing:.1em}.responsive-grid{display:flex;gap:12px;margin-top:12px}.responsive-grid aside{width:27%;background:#efd1c0;padding:21px}.responsive-grid section{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.responsive-grid section div{background:#f9dfa5;min-height:125px;display:grid;place-items:center;font-weight:900}.responsive-grid small{font-size:11px}

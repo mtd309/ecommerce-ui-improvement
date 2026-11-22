@@ -1,0 +1,2 @@
+/* Mobile stylesheet for CSS-NangCao Lab 07 */
+.responsive-grid{flex-direction:column}.responsive-grid aside{width:100%}.responsive-grid section{grid-template-columns:repeat(2,1fr)}

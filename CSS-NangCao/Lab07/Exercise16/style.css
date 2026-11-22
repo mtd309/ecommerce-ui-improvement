@@ -1,0 +1,2 @@
+/* Original Lab 07 exercise by Mai Thi Thuy Duyen: 7.16 */
+.track{position:relative;height:180px;border:2px dashed #84a6aa;background:#e7efeb;padding:15px}.dot{width:68px;height:68px;border-radius:50%;background:#efa2ae;display:grid;place-items:center;color:#244366;font-size:30px;transition:transform 1.3s cubic-bezier(.15,.7,.15,1) .1s,background .65s ease .3s,border-radius 1s}.track:hover .dot{transform:translateX(min(530px,58vw)) rotate(360deg);background:#efcd75;border-radius:10px}.track-text{margin-top:30px;font-size:12px;font-weight:800}
