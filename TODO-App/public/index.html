@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daylist — Quản lý công việc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#"><span class="brand-icon">d.</span> daylist</a>
+  <p class="side-label">WORKSPACE</p>
+  <nav>
+    <button class="nav active" data-view="today">◷ <span>Hôm nay</span><b id="todayCount">0</b></button>
+    <button class="nav" data-view="all">▤ <span>Tất cả công việc</span></button>
+    <button class="nav" data-view="stats">▥ <span>Thống kê</span></button>
+  </nav>
+  <div class="side-bottom"><div class="quote"><strong>✳ Từng bước một.</strong><p>Hoàn thành một việc nhỏ cũng là một bước tiến.</p></div><div class="profile"><span>D</span><div><b>My workspace</b><small>Personal planner</small></div></div></div>
+</aside>
+<main>
+<header class="topbar"><div>Workspace <i>/</i> <b id="crumb">Hôm nay</b></div><span id="todayDate"></span></header>
+<section id="taskView">
+  <div class="heading"><div><small>YOUR DAILY SPACE</small><h1 id="pageTitle">Chào ngày mới<span>.</span></h1><p>Một ngày rõ ràng bắt đầu từ những việc nhỏ.</p></div><button class="primary" id="addBtn">＋ Thêm công việc</button></div>
+  <div class="stats">
+    <article class="stat dark"><label>Việc cần xử lý hôm nay</label><strong id="todayTotal">0</strong><small>Tổng số công việc trong ngày</small></article>
+    <article class="stat"><label>Đã hoàn thành</label><strong id="todayDone">0</strong><small>✓ Tiến độ trong ngày</small></article>
+    <article class="stat"><label>Đang thực hiện</label><strong id="todayDoing">0</strong><small>Tập trung vào việc đang làm</small></article>
+    <article class="stat"><label>Chưa bắt đầu</label><strong id="todayPending">0</strong><small>Sẵn sàng để bắt đầu</small></article>
+  </div>
+  <section class="panel">
+    <div class="panel-head"><div><h2 id="listTitle">Danh sách hôm nay</h2><p>Những việc bạn dự định hoàn thành trong hôm nay.</p></div><span id="taskCount">0 công việc</span></div>
+    <div class="filters"><input id="search" type="search" placeholder="⌕  Tìm kiếm công việc...">
+      <select id="status"><option value="all">Tất cả trạng thái</option><option value="todo">Chưa bắt đầu</option><option value="doing">Đang thực hiện</option><option value="done">Đã hoàn thành</option></select>
+      <select id="priority"><option value="all">Mọi mức ưu tiên</option><option value="high">Ưu tiên cao</option><option value="medium">Ưu tiên vừa</option><option value="low">Ưu tiên thấp</option></select>
+    </div>
+    <div id="tasks"><div class="empty">Đang tải công việc...</div></div>
+  </section>
+</section>
+<section id="statsView" class="hidden">
+  <div class="heading"><div><small>YOUR PROGRESS</small><h1>Tổng quan<span>.</span></h1><p>Nhìn lại tiến độ để điều chỉnh nhịp làm việc.</p></div></div>
+  <div class="stats">
+    <article class="stat dark"><label>Tổng công việc</label><strong id="allTotal">0</strong><small>Trong cơ sở dữ liệu</small></article>
+    <article class="stat"><label>Đã hoàn thành</label><strong id="allDone">0</strong><small>Công việc hoàn tất</small></article>
+    <article class="stat"><label>Quá hạn</label><strong id="overdue">0</strong><small>Cần được xem xét</small></article>
+    <article class="stat"><label>Tỷ lệ hoàn thành</label><strong id="rate">0%</strong><small>Trên tổng công việc</small></article>
+  </div>
+  <section class="panel"><div class="panel-head"><div><h2>Tiến độ 7 ngày gần nhất</h2><p>Số lượng công việc theo ngày đến hạn.</p></div><span>● Hoàn thành</span></div><div id="chart" class="chart"></div></section>
+</section>
+<footer>DAYLIST · PERSONAL TASK MANAGER <span>Organize your day, one task at a time.</span></footer>
+</main></div>
+<dialog id="dialog"><form id="form"><div class="modal-head"><div><small>TASK DETAILS</small><h2 id="modalTitle">Thêm công việc</h2></div><button type="button" id="close" class="close">×</button></div>
+<input type="hidden" id="id">
+<label>Tên công việc *<input id="title" maxlength="120" required placeholder="Ví dụ: Hoàn thành bài tập..."></label>
+<label>Mô tả<textarea id="description" rows="3" placeholder="Ghi chú cho công việc (không bắt buộc)"></textarea></label>
+<div class="form-row"><label>Ngày đến hạn<input id="due" type="date"></label><label>Mức ưu tiên<select id="level"><option value="low">Thấp</option><option value="medium" selected>Trung bình</option><option value="high">Cao</option></select></label></div>
+<label>Trạng thái<select id="state"><option value="todo">Chưa bắt đầu</option><option value="doing">Đang thực hiện</option><option value="done">Đã hoàn thành</option></select></label>
+<div class="modal-actions"><button type="button" id="cancel" class="secondary">Hủy</button><button class="primary">Lưu công việc</button></div></form></dialog>
+<div id="toast" class="toast"></div><script src="app.js"></script>
+</body></html>
