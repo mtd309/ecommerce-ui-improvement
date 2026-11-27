@@ -1,0 +1,5 @@
+@model Movie
+@{ ViewData["Title"] = "Chỉnh sửa sản phẩm"; }
+<h1 class="serif">Chỉnh sửa sản phẩm</h1>
+<form asp-action="Edit" asp-route-id="@Model.ID" enctype="multipart/form-data"><input type="hidden" asp-for="ID" /><input type="hidden" asp-for="PicturePath" />@await Html.PartialAsync("_Form", Model)<p>Ảnh hiện tại:</p><img src="@Model.PicturePath" style="max-width:180px" /><br/><button class="btn btn-dark mt-3">Cập nhật</button> <a asp-action="Index" class="btn btn-outline-dark mt-3">Quay lại</a></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

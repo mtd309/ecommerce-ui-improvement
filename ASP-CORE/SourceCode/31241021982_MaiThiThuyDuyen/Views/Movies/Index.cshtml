@@ -1,0 +1,19 @@
+@model IEnumerable<Movie>
+@{ ViewData["Title"] = "Bộ sưu tập"; }
+<div class="bc-kicker">BLACKCAT ATELIER · ISSUE N° 001 — 2026</div>
+<section class="bc-hero">
+ <div><p class="eyebrow">A STUDY OF PERSONAL STYLE</p><h1>BLACKCAT</h1><div class="rule"></div><p class="tagline">THE ART OF BEING DIFFERENT</p><p>Fashion archives for the ones who were never meant to blend in.</p><a class="btn btn-dark" asp-action="Create">THÊM SẢN PHẨM ↗</a></div>
+</section>
+<div class="d-flex justify-content-between align-items-end mb-3"><div><small class="eyebrow">CURATED COLLECTIONS</small><h2 class="serif">THE ARCHIVE</h2></div><a asp-controller="Genres" asp-action="Index">QUẢN LÝ THỂ LOẠI →</a></div>
+<div class="row g-4">
+@foreach (var item in Model) {
+ <div class="col-12 col-sm-6 col-lg-4">
+  <article class="product-card">
+   <a asp-action="Details" asp-route-id="@item.ID"><img src="@item.PicturePath" alt="@item.Title" /></a>
+   <div class="p-3"><small class="eyebrow">@(item.GenreObj?.Name ?? "BLACKCAT COLLECTION")</small><h3>@item.Title</h3><p class="muted">@item.Summary</p><div class="d-flex justify-content-between"><strong>@item.Price.ToString("N0") ₫</strong><span>★ @item.Rated/5</span></div>
+   <div class="mt-3 d-flex gap-2"><a class="btn btn-dark btn-sm" asp-action="AddToCart" asp-route-id="@item.ID">Thêm vào giỏ</a><a class="btn btn-outline-dark btn-sm" asp-action="Edit" asp-route-id="@item.ID">Sửa</a><a class="btn btn-outline-secondary btn-sm" asp-action="Delete" asp-route-id="@item.ID">Xóa</a></div></div>
+  </article>
+ </div>
+}
+</div>
+@if (!Model.Any()) { <div class="empty-state">Chưa có sản phẩm. Hãy thêm thể loại trước, sau đó thêm sản phẩm đầu tiên.</div> }

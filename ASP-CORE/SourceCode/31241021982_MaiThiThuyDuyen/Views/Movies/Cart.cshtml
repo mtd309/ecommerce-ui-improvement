@@ -1,0 +1,9 @@
+@model List<CartItem>
+@{ ViewData["Title"] = "Giỏ hàng"; var total = Model.Sum(x => x.Price * x.Quantity); }
+<h1 class="serif">Giỏ hàng của bạn</h1>
+@if (!Model.Any()) { <p>Giỏ hàng đang trống.</p><a asp-action="Index" class="btn btn-dark">Tiếp tục mua sắm</a> }
+else {
+<table class="table align-middle"><thead><tr><th>Sản phẩm</th><th>Đơn giá</th><th>Số lượng</th><th>Thành tiền</th><th></th></tr></thead><tbody>
+@foreach(var x in Model){<tr><td><img src="@x.PicturePath" class="cart-thumb"/> @x.Title</td><td>@x.Price.ToString("N0") ₫</td><td><form asp-action="UpdateQuantity" method="get" class="d-flex gap-2"><input type="hidden" name="id" value="@x.MovieId"/><input type="number" min="1" max="99" name="quantity" value="@x.Quantity" class="form-control" style="width:85px"/><button class="btn btn-sm btn-outline-dark">Cập nhật</button></form></td><td>@((x.Price*x.Quantity).ToString("N0")) ₫</td><td><a asp-action="RemoveFromCart" asp-route-id="@x.MovieId">Xóa</a></td></tr>}
+</tbody></table><h3 class="text-end">Tổng: @total.ToString("N0") ₫</h3><div class="text-end"><a asp-action="Index" class="btn btn-outline-dark">Tiếp tục mua</a> <a asp-action="Checkout" class="btn btn-dark">Checkout</a></div>
+}

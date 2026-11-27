@@ -1,0 +1,4 @@
+@model Genre
+@{ ViewData["Title"] = "Sửa thể loại"; }
+<h1 class="serif">Sửa thể loại</h1><form asp-action="Edit"><input type="hidden" asp-for="ID"/><div asp-validation-summary="ModelOnly" class="text-danger"></div><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control mb-2"/><span asp-validation-for="Name" class="text-danger"></span><button class="btn btn-dark mt-3">Cập nhật</button></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
