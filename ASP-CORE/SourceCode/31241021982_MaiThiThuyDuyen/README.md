@@ -18,18 +18,20 @@
 - `Report/`: nơi lưu báo cáo Word và ảnh minh chứng thực tế.
 
 ## Chạy local
-1. Cài .NET 10 SDK và SQL Server/LocalDB.
-2. Mở thư mục project trong VS Code.
-3. Cấu hình `ConnectionStrings:DefaultConnection` trong `appsettings.json`.
-4. Chạy:
-   ```bash
-   dotnet restore
-   dotnet tool install --global dotnet-ef --version 10.0.*
-   dotnet ef migrations add InitialCreate
-   dotnet ef database update
-   dotnet run
-   ```
-5. Mở URL `https://localhost:xxxx` hoặc `http://localhost:xxxx` được in trong Terminal.
+# Bước 1: Khôi phục packages
+dotnet restore
+
+# Bước 2: Cài EF Core CLI (nếu chưa có)
+dotnet tool install --global dotnet-ef --version 10.0.0
+
+# Bước 3: Tạo migration (nếu chưa có)
+dotnet ef migrations add InitialCreate
+
+# Bước 4: Cập nhật database
+dotnet ef database update
+
+# Bước 5: Chạy ứng dụng
+dotnet run
 
 ## Dùng SQL Server Somee
 Thay `DefaultConnection` bằng connection string lấy từ Somee và thêm `;TrustServerCertificate=True`. Không commit connection string thật lên GitHub. Có thể dùng User Secrets hoặc biến môi trường khi chạy thật.
