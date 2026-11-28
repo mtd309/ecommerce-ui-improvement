@@ -1,0 +1,20 @@
+# ASP.NET Core
+**/bin/
+**/obj/
+**/publish/
+
+# Bao ve mat khau va cau hinh rieng
+**/appsettings.json
+**/appsettings.Development.json
+**/appsettings.Production.json
+**/secrets.json
+
+# File publish
+**/publish.zip
+**/publish*.zip
+
+# File tam
+.vs/
+.vscode/
+**/*.user
+**/*.suo

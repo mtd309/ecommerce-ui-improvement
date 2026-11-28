@@ -1,9 +1,411 @@
 @model List<CartItem>
-@{ ViewData["Title"] = "Giỏ hàng"; var total = Model.Sum(x => x.Price * x.Quantity); }
-<h1 class="serif">Giỏ hàng của bạn</h1>
-@if (!Model.Any()) { <p>Giỏ hàng đang trống.</p><a asp-action="Index" class="btn btn-dark">Tiếp tục mua sắm</a> }
-else {
-<table class="table align-middle"><thead><tr><th>Sản phẩm</th><th>Đơn giá</th><th>Số lượng</th><th>Thành tiền</th><th></th></tr></thead><tbody>
-@foreach(var x in Model){<tr><td><img src="@x.PicturePath" class="cart-thumb"/> @x.Title</td><td>@x.Price.ToString("N0") ₫</td><td><form asp-action="UpdateQuantity" method="get" class="d-flex gap-2"><input type="hidden" name="id" value="@x.MovieId"/><input type="number" min="1" max="99" name="quantity" value="@x.Quantity" class="form-control" style="width:85px"/><button class="btn btn-sm btn-outline-dark">Cập nhật</button></form></td><td>@((x.Price*x.Quantity).ToString("N0")) ₫</td><td><a asp-action="RemoveFromCart" asp-route-id="@x.MovieId">Xóa</a></td></tr>}
-</tbody></table><h3 class="text-end">Tổng: @total.ToString("N0") ₫</h3><div class="text-end"><a asp-action="Index" class="btn btn-outline-dark">Tiếp tục mua</a> <a asp-action="Checkout" class="btn btn-dark">Checkout</a></div>
+
+@{
+    ViewData["Title"] = "Shopping Bag";
+    var total = Model?.Sum(x => x.Price * x.Quantity) ?? 0;
+    var pieceCount = Model?.Sum(x => x.Quantity) ?? 0;
 }
+
+<style>
+    .bc-cart {
+        background: #100e0d;
+        color: #eee6dc;
+        min-height: 70vh;
+        padding: 65px 0 90px;
+    }
+
+    .bc-cart-inner {
+        max-width: 1120px;
+        margin: auto;
+        padding: 0 24px;
+    }
+
+    .bc-eyebrow {
+        color: #c4a36c;
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+    }
+
+    .bc-heading {
+        font-family: Georgia, serif;
+        font-size: clamp(34px, 5vw, 52px);
+        font-weight: 400;
+        margin: 12px 0;
+    }
+
+    .bc-subtitle {
+        color: #a99d90;
+        font-size: 13px;
+    }
+
+    .bc-cart-line {
+        border-top: 1px solid #51463c;
+        border-bottom: 1px solid #51463c;
+        margin: 35px 0 25px;
+        padding: 14px 0;
+        display: flex;
+        justify-content: space-between;
+        color: #c4a36c;
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .bc-cart-table {
+        width: 100%;
+        border-collapse: collapse;
+        color: #eee6dc;
+    }
+
+    .bc-cart-table th {
+        color: #bca77f;
+        font-size: 10px;
+        font-weight: 400;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 15px 12px;
+        border-bottom: 1px solid #51463c;
+    }
+
+    .bc-cart-table td {
+        padding: 22px 12px;
+        border-bottom: 1px solid #302925;
+        vertical-align: middle;
+        font-size: 13px;
+    }
+
+    .bc-product {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-width: 240px;
+    }
+
+    .bc-product img {
+        width: 105px;
+        height: 125px;
+        object-fit: cover;
+        background: #eee9e2;
+    }
+
+    .bc-product-name {
+        font-family: Georgia, serif;
+        font-size: 17px;
+        color: #f2e9dd;
+    }
+
+    .bc-product-label {
+        color: #b99b70;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        margin-bottom: 7px;
+    }
+
+    .bc-quantity {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .bc-quantity input {
+        width: 62px;
+        background: #1c1917;
+        border: 1px solid #66594b;
+        color: white;
+        padding: 8px;
+        text-align: center;
+    }
+
+    .bc-small-btn {
+        background: transparent;
+        border: 1px solid #75634e;
+        color: #e6d6c1;
+        padding: 8px 10px;
+        font-size: 10px;
+        cursor: pointer;
+    }
+
+    .bc-small-btn:hover {
+        background: #c4a36c;
+        color: #171310;
+    }
+
+    .bc-remove {
+        color: #b58a86;
+        text-decoration: none;
+        font-size: 11px;
+    }
+
+    .bc-remove:hover {
+        color: #fff;
+    }
+
+    .bc-cart-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 25px;
+        margin-top: 35px;
+        flex-wrap: wrap;
+    }
+
+    .bc-back {
+        color: #c4a36c;
+        text-decoration: none;
+        font-size: 11px;
+        letter-spacing: 1px;
+        border-bottom: 1px solid #75634e;
+        padding-bottom: 7px;
+    }
+
+    .bc-total {
+        min-width: 280px;
+        border-top: 1px solid #75634e;
+        padding-top: 18px;
+    }
+
+    .bc-total-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 18px;
+        font-size: 12px;
+        color: #bdb1a5;
+    }
+
+    .bc-total-price {
+        font-family: Georgia, serif;
+        font-size: 25px;
+        color: #e9d6b5;
+    }
+
+    .bc-checkout-btn {
+        display: block;
+        width: 100%;
+        padding: 16px;
+        background: #e9e0d4;
+        color: #171310;
+        text-align: center;
+        text-decoration: none;
+        font-size: 10px;
+        letter-spacing: 2px;
+        transition: .25s;
+    }
+
+    .bc-checkout-btn:hover {
+        background: #c4a36c;
+        color: #171310;
+    }
+
+    .bc-empty {
+        border: 1px dashed #66594b;
+        text-align: center;
+        padding: 75px 20px;
+        margin-top: 30px;
+    }
+
+    .bc-empty h2 {
+        font-family: Georgia, serif;
+        font-size: 30px;
+        font-weight: 400;
+        margin: 15px 0;
+    }
+
+    @@media(max-width: 768px) {
+        .bc-cart {
+            padding: 40px 0 60px;
+        }
+
+        .bc-cart-table,
+        .bc-cart-table tbody,
+        .bc-cart-table tr,
+        .bc-cart-table td {
+            display: block;
+            width: 100%;
+        }
+
+        .bc-cart-table thead {
+            display: none;
+        }
+
+        .bc-cart-table tr {
+            border-bottom: 1px solid #51463c;
+            padding: 18px 0;
+        }
+
+        .bc-cart-table td {
+            border: none;
+            padding: 8px 0;
+        }
+
+        .bc-cart-table td::before {
+            content: attr(data-label);
+            display: block;
+            color: #bca77f;
+            font-size: 9px;
+            letter-spacing: 1px;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+        }
+
+        .bc-product {
+            min-width: 0;
+        }
+
+        .bc-cart-bottom {
+            display: block;
+        }
+
+        .bc-total {
+            margin-top: 35px;
+        }
+    }
+</style>
+
+<section class="bc-cart">
+    <div class="bc-cart-inner">
+
+        <div class="bc-eyebrow">BLACKCAT ATELIER / YOUR SELECTION</div>
+
+        <h1 class="bc-heading">Your Shopping Bag.</h1>
+
+        <p class="bc-subtitle">
+            Pieces selected to express your individuality.
+        </p>
+
+        <div class="bc-cart-line">
+            <span>Vol. 001 — Your Collection</span>
+            <span>@pieceCount Pieces</span>
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="bc-empty">
+                <div class="bc-eyebrow">THE ARCHIVE IS WAITING</div>
+                <h2>Your bag is currently empty.</h2>
+                <p class="bc-subtitle">
+                    Discover pieces that speak your language.
+                </p>
+                <a asp-action="Index" class="bc-checkout-btn"
+                   style="max-width:260px;margin:25px auto 0;">
+                    EXPLORE THE COLLECTION ↗
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="bc-cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var x in Model)
+                        {
+                            <tr>
+                                <td data-label="Product">
+                                    <div class="bc-product">
+                                        <img src="@x.PicturePath" alt="@x.Title" />
+
+                                        <div>
+                                            <div class="bc-product-label">
+                                                BLACKCAT ARCHIVE
+                                            </div>
+                                            <div class="bc-product-name">
+                                                @x.Title
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td data-label="Price">
+                                    @x.Price.ToString("N0") ₫
+                                </td>
+
+                                <td data-label="Quantity">
+                                    <form asp-action="UpdateQuantity"
+                                          method="get"
+                                          class="bc-quantity">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@x.MovieId" />
+
+                                        <input type="number"
+                                               name="quantity"
+                                               value="@x.Quantity"
+                                               min="1"
+                                               max="99" />
+
+                                        <button type="submit"
+                                                class="bc-small-btn">
+                                            UPDATE
+                                        </button>
+                                    </form>
+                                </td>
+
+                                <td data-label="Subtotal">
+                                    @((x.Price * x.Quantity).ToString("N0")) ₫
+                                </td>
+
+                                <td>
+                                    <a asp-action="RemoveFromCart"
+                                       asp-route-id="@x.MovieId"
+                                       class="bc-remove"
+                                       onclick="return confirm('Remove this piece from your bag?');">
+                                        REMOVE ×
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bc-cart-bottom">
+
+                <div>
+                    <a asp-action="Index" class="bc-back">
+                        ← CONTINUE EXPLORING
+                    </a>
+                </div>
+
+                <div class="bc-total">
+                    <div class="bc-total-row">
+                        <span>Subtotal</span>
+                        <span>@total.ToString("N0") ₫</span>
+                    </div>
+
+                    <div class="bc-total-row">
+                        <span>Shipping</span>
+                        <span>Calculated at checkout</span>
+                    </div>
+
+                    <div class="bc-total-row">
+                        <strong style="color:#eee6dc;">TOTAL</strong>
+                        <strong class="bc-total-price">
+                            @total.ToString("N0") ₫
+                        </strong>
+                    </div>
+
+                    <a asp-action="Checkout" class="bc-checkout-btn">
+                        PROCEED TO CHECKOUT ↗
+                    </a>
+
+                    <p style="color:#8d8175;font-size:10px;margin-top:15px;text-align:center;">
+                        THE ART OF DARKNESS · THE ART OF BEING DIFFERENT
+                    </p>
+                </div>
+
+            </div>
+        }
+
+    </div>
+</section>

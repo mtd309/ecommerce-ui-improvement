@@ -1,19 +1,293 @@
-@model IEnumerable<Movie>
-@{ ViewData["Title"] = "Bộ sưu tập"; }
-<div class="bc-kicker">BLACKCAT ATELIER · ISSUE N° 001 — 2026</div>
-<section class="bc-hero">
- <div><p class="eyebrow">A STUDY OF PERSONAL STYLE</p><h1>BLACKCAT</h1><div class="rule"></div><p class="tagline">THE ART OF BEING DIFFERENT</p><p>Fashion archives for the ones who were never meant to blend in.</p><a class="btn btn-dark" asp-action="Create">THÊM SẢN PHẨM ↗</a></div>
-</section>
-<div class="d-flex justify-content-between align-items-end mb-3"><div><small class="eyebrow">CURATED COLLECTIONS</small><h2 class="serif">THE ARCHIVE</h2></div><a asp-controller="Genres" asp-action="Index">QUẢN LÝ THỂ LOẠI →</a></div>
-<div class="row g-4">
-@foreach (var item in Model) {
- <div class="col-12 col-sm-6 col-lg-4">
-  <article class="product-card">
-   <a asp-action="Details" asp-route-id="@item.ID"><img src="@item.PicturePath" alt="@item.Title" /></a>
-   <div class="p-3"><small class="eyebrow">@(item.GenreObj?.Name ?? "BLACKCAT COLLECTION")</small><h3>@item.Title</h3><p class="muted">@item.Summary</p><div class="d-flex justify-content-between"><strong>@item.Price.ToString("N0") ₫</strong><span>★ @item.Rated/5</span></div>
-   <div class="mt-3 d-flex gap-2"><a class="btn btn-dark btn-sm" asp-action="AddToCart" asp-route-id="@item.ID">Thêm vào giỏ</a><a class="btn btn-outline-dark btn-sm" asp-action="Edit" asp-route-id="@item.ID">Sửa</a><a class="btn btn-outline-secondary btn-sm" asp-action="Delete" asp-route-id="@item.ID">Xóa</a></div></div>
-  </article>
- </div>
+
+@model IEnumerable<_31241021982_MaiThiThuyDuyen.Models.Movie>
+
+@{
+    ViewData["Title"] = "BLACKCAT — The Art of Darkness";
+
+    var products = Model?.ToList()
+        ?? new List<_31241021982_MaiThiThuyDuyen.Models.Movie>();
+
+    var genres = ViewBag.Genres as List<_31241021982_MaiThiThuyDuyen.Models.Genre>
+        ?? new List<_31241021982_MaiThiThuyDuyen.Models.Genre>();
+
+    int? selectedGenreId = ViewBag.SelectedGenreId == null
+        ? null
+        : (int?)ViewBag.SelectedGenreId;
+
+    var selectedGenre = genres.FirstOrDefault(x => x.ID == selectedGenreId);
+
+    var isAdmin = User.IsInRole("Admin");
 }
-</div>
-@if (!Model.Any()) { <div class="empty-state">Chưa có sản phẩm. Hãy thêm thể loại trước, sau đó thêm sản phẩm đầu tiên.</div> }
+
+@if (!selectedGenreId.HasValue)
+{
+    <!-- HERO SCRAPBOOK -->
+    <section class="scrapbook-hero">
+        <div class="scrapbook-board">
+
+            <div class="binder-line">
+                <span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="hero-paper">
+                <div class="paper-clip clip-one"></div>
+                <div class="paper-clip clip-two"></div>
+                <div class="paper-tape"></div>
+
+                <span class="paper-star star-one">✦</span>
+                <span class="paper-star star-two">✦</span>
+
+                <p class="eyebrow">A STUDY OF PERSONAL STYLE</p>
+
+                <h1 class="blackcat-logo">BLACKCAT</h1>
+
+                <div class="logo-line"></div>
+
+                <p class="paper-subtitle">
+                    THE ART OF BEING DIFFERENT
+                </p>
+
+                <p class="paper-description">
+                    Fashion archives for the ones who were never meant to blend in.
+                </p>
+
+                <a href="#archive" class="archive-button">
+                    ENTER THE ARCHIVE ↗
+                </a>
+
+                <p class="handwriting">stay mysterious ♡</p>
+
+                <div class="file-note">
+                    <small>BLACKCAT FILE · 001</small>
+                    <p>Dress like your <i>dark fantasy.</i></p>
+                </div>
+            </div>
+
+            <div class="hero-gallery">
+
+                <div class="polaroid polaroid-one">
+                    <div class="photo-clip"></div>
+                    <img src="/images/blackcat-model-01-cafe.png"
+                         alt="BLACKCAT Cafe Editorial" />
+                    <p>FIG. 001 — STREET MUSE</p>
+                </div>
+
+                <div class="polaroid polaroid-two">
+                    <div class="photo-clip"></div>
+                    <img src="/images/blackcat-model-02-street.png"
+                         alt="BLACKCAT Street Style" />
+                    <p>FIG. 002 — DARK FEMININITY</p>
+                </div>
+
+                <div class="campaign-card">
+                    <img src="/images/blackcat-campaign-03.png"
+                         alt="BLACKCAT Fashion Campaign" />
+                    <span>BLACKCAT CAMPAIGN · 2026</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+}
+
+<!-- PRODUCT ARCHIVE -->
+<section class="archive-section" id="archive">
+
+    <div class="archive-heading">
+        <div>
+            <span class="section-kicker">CURATED WITH ATTITUDE</span>
+
+            @if (selectedGenre != null)
+            {
+                <h2>@selectedGenre.Name.ToUpper()</h2>
+                <p>Explore the BLACKCAT @selectedGenre.Name collection.</p>
+            }
+            else
+            {
+                <h2>THE ARCHIVE</h2>
+                <p>A collection of pieces that speak without saying a word.</p>
+            }
+        </div>
+
+        @if (isAdmin)
+        {
+            <a asp-controller="Movies"
+               asp-action="Create"
+               class="archive-add">
+                + ADD NEW PIECE ↗
+            </a>
+        }
+    </div>
+
+    <!-- CATEGORY NAVIGATION -->
+    <div class="archive-category-nav">
+
+        <a asp-controller="Movies"
+           asp-action="Index"
+           asp-route-genreId="@null"
+           class="archive-category-link @(selectedGenreId == null ? "active" : "")">
+            ALL PIECES
+        </a>
+
+        @foreach (var genre in genres)
+        {
+            <a asp-controller="Movies"
+               asp-action="Index"
+               asp-route-genreId="@genre.ID"
+               class="archive-category-link @(selectedGenreId == genre.ID ? "active" : "")">
+                @genre.Name.ToUpper()
+            </a>
+        }
+
+    </div>
+
+    <!-- COLLECTION INFORMATION -->
+    <div class="collection-line">
+        <span>
+            VOL. 001 — @(selectedGenre?.Name.ToUpper() ?? "THE COLLECTION")
+        </span>
+
+        <span>@products.Count PIECES</span>
+        <span>✦</span>
+    </div>
+
+    <!-- PRODUCTS -->
+    @if (products.Any())
+    {
+        <div class="product-grid">
+
+            @foreach (var item in products)
+            {
+                <article class="product-card">
+
+                    <div class="product-image-wrap">
+
+                        <a asp-action="Details"
+                           asp-route-id="@item.ID">
+
+                            <img src="@(string.IsNullOrWhiteSpace(item.PicturePath)
+                                ? "/images/no-image.jpg"
+                                : item.PicturePath)"
+                                 alt="@item.Title" />
+                        </a>
+
+                        <span class="product-number">
+                            BLACKCAT · @item.ID.ToString("000")
+                        </span>
+
+                        <a asp-action="AddToCart"
+                           asp-route-id="@item.ID"
+                           class="quick-add">
+                            ADD TO BAG +
+                        </a>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <span class="product-category">
+                            @(item.GenreObj?.Name ?? "BLACKCAT COLLECTION")
+                        </span>
+
+                        <h3>@item.Title</h3>
+
+                        <div class="product-bottom">
+                            <strong>@item.Price.ToString("N0") ₫</strong>
+                            <span>★ @item.Rated / 5</span>
+                        </div>
+
+                        <div class="product-admin">
+
+                            <a asp-action="Details"
+                               asp-route-id="@item.ID">
+                                VIEW DETAILS
+                            </a>
+
+                            @if (isAdmin)
+                            {
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.ID">
+                                    EDIT
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.ID">
+                                    DELETE
+                                </a>
+                            }
+
+                        </div>
+                    </div>
+
+                </article>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="archive-empty">
+            <span>✦</span>
+
+            <h3>THIS COLLECTION IS WAITING.</h3>
+
+            <p>
+                No pieces have been added to this collection yet.
+            </p>
+
+            @if (isAdmin)
+            {
+                <a asp-action="Create">
+                    ADD YOUR FIRST PIECE ↗
+                </a>
+            }
+            else
+            {
+                <a asp-action="Index">
+                    EXPLORE ALL PIECES ↗
+                </a>
+            }
+        </div>
+    }
+
+</section>
+
+@if (!selectedGenreId.HasValue)
+{
+    <!-- BRAND STORY -->
+    <section class="story-section" id="story">
+        <span>THE BLACKCAT PHILOSOPHY</span>
+
+        <h2>
+            BLACK IS NEVER<br />
+            <i>JUST BLACK.</i>
+        </h2>
+
+        <p>Individuality is the ultimate form of elegance.</p>
+    </section>
+}
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const cards = document.querySelectorAll(".product-card");
+
+            if ("IntersectionObserver" in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("visible");
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                cards.forEach(card => observer.observe(card));
+            } else {
+                cards.forEach(card => card.classList.add("visible"));
+            }
+
+        });
+    </script>
+}

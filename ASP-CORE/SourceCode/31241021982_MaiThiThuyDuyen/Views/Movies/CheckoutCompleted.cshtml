@@ -1,2 +1,168 @@
-@{ ViewData["Title"] = "Đặt hàng thành công"; }
-<div class="empty-state"><small class="eyebrow">BLACKCAT · ORDER CONFIRMED</small><h1 class="serif">Cảm ơn bạn!</h1><p>Đơn hàng đã được ghi nhận. Cảm ơn bạn đã lựa chọn BLACKCAT.</p><a asp-action="Index" class="btn btn-dark">Tiếp tục khám phá</a></div>
+@{
+    ViewData["Title"] = "Order Confirmed";
+}
+
+<section class="order-success">
+    <div class="success-container">
+
+        <div class="success-icon">✦</div>
+
+        <span class="success-eyebrow">
+            BLACKCAT ATELIER · ORDER CONFIRMED
+        </span>
+
+        <h1 class="success-title">
+            Thank You<span>.</span>
+        </h1>
+
+        <div class="success-divider"></div>
+
+        <h2>Your order has been received.</h2>
+
+        <p class="success-message">
+            Cảm ơn bạn đã lựa chọn BLACKCAT.
+            Đơn hàng của bạn đã được ghi nhận thành công.
+            Chúng tôi rất vui khi trở thành một phần trong phong cách
+            riêng biệt của bạn.
+        </p>
+
+        <div class="success-note">
+            <span>✦</span>
+            <p>
+                BLACK IS NEVER JUST BLACK.
+                <br />
+                THE ART OF BEING DIFFERENT.
+            </p>
+        </div>
+
+        <div class="success-actions">
+            <a asp-action="Index" class="success-primary">
+                CONTINUE EXPLORING ↗
+            </a>
+        </div>
+
+        <div class="success-footer">
+            BLACKCAT ATELIER · EST. 2026
+        </div>
+
+    </div>
+</section>
+
+<style>
+    .order-success {
+        min-height: 650px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 80px 20px;
+        background: #100e0d;
+        color: #e9e0d3;
+        text-align: center;
+    }
+
+    .success-container {
+        width: 100%;
+        max-width: 650px;
+        padding: 65px 35px;
+        border: 1px solid rgba(190, 157, 105, .35);
+        background: linear-gradient(145deg, #171311, #100e0d);
+    }
+
+    .success-icon {
+        color: #d5b477;
+        font-size: 38px;
+        margin-bottom: 25px;
+    }
+
+    .success-eyebrow {
+        color: #c7a56b;
+        font-size: 10px;
+        letter-spacing: 4px;
+    }
+
+    .success-title {
+        font-family: Georgia, serif;
+        font-size: clamp(45px, 8vw, 72px);
+        font-weight: 400;
+        margin: 20px 0;
+    }
+
+    .success-title span {
+        color: #bd8c91;
+    }
+
+    .success-divider {
+        width: 65px;
+        height: 1px;
+        background: #b99b6a;
+        margin: 25px auto;
+    }
+
+    .success-container h2 {
+        font-family: Georgia, serif;
+        font-size: 23px;
+        font-weight: 400;
+        margin-bottom: 18px;
+    }
+
+    .success-message {
+        max-width: 440px;
+        margin: 0 auto;
+        color: #aaa19a;
+        font-size: 13px;
+        line-height: 2;
+    }
+
+    .success-note {
+        margin: 40px auto;
+        padding: 20px;
+        border-top: 1px solid #40352c;
+        border-bottom: 1px solid #40352c;
+    }
+
+    .success-note span {
+        color: #d5b477;
+        font-size: 22px;
+    }
+
+    .success-note p {
+        color: #c7a56b;
+        font-size: 9px;
+        letter-spacing: 2px;
+        line-height: 2;
+        margin: 12px 0 0;
+    }
+
+    .success-actions {
+        margin-top: 35px;
+    }
+
+    .success-primary {
+        display: inline-block;
+        padding: 16px 35px;
+        background: #e8dfd2;
+        color: #171311;
+        text-decoration: none;
+        font-size: 10px;
+        letter-spacing: 2px;
+        transition: .3s;
+    }
+
+    .success-primary:hover {
+        background: #c7a56b;
+        color: #100e0d;
+    }
+
+    .success-footer {
+        margin-top: 45px;
+        color: #74675a;
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    @@media (max-width: 576px) {
+        .success-container {
+            padding: 45px 20px;
+        }
+    }
+</style>

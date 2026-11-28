@@ -1,11 +1,302 @@
 @model ShippingDetail
-@{ ViewData["Title"] = "Checkout"; }
-<h1 class="serif">Thông tin giao hàng</h1>
-<form asp-action="Checkout" method="post"><div asp-validation-summary="All" class="text-danger"></div>
-<div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control"/><span asp-validation-for="Name" class="text-danger"></span></div>
-<div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control"/><span asp-validation-for="Email" class="text-danger"></span></div>
-<div class="mb-3"><label asp-for="Address" class="form-label"></label><input asp-for="Address" class="form-control"/><span asp-validation-for="Address" class="text-danger"></span></div>
-<div class="mb-3"><label asp-for="Mobile" class="form-label"></label><input asp-for="Mobile" class="form-control"/><span asp-validation-for="Mobile" class="text-danger"></span></div>
-<div class="mb-3"><label asp-for="ReleaseDate" class="form-label"></label><input asp-for="ReleaseDate" type="date" class="form-control"/><span asp-validation-for="ReleaseDate" class="text-danger"></span></div>
-<button class="btn btn-dark">Hoàn tất đặt hàng</button></form>
-@section Scripts { <partial name="_ValidationScriptsPartial" /> }
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<style>
+    .bc-checkout {
+        background: #100e0d;
+        color: #eee6dc;
+        min-height: 75vh;
+        padding: 65px 0 90px;
+    }
+
+    .bc-checkout-inner {
+        max-width: 1080px;
+        margin: auto;
+        padding: 0 24px;
+    }
+
+    .bc-checkout-eyebrow {
+        color: #c4a36c;
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+    }
+
+    .bc-checkout-title {
+        font-family: Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(35px, 5vw, 52px);
+        margin: 12px 0;
+    }
+
+    .bc-checkout-desc {
+        color: #a99d90;
+        font-size: 13px;
+        margin-bottom: 40px;
+    }
+
+    .bc-checkout-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 0.8fr;
+        gap: 55px;
+    }
+
+    .bc-section-title {
+        font-family: Georgia, serif;
+        font-size: 25px;
+        font-weight: 400;
+        margin-bottom: 25px;
+    }
+
+    .bc-field {
+        margin-bottom: 22px;
+    }
+
+    .bc-field label {
+        display: block;
+        color: #c4a36c;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 9px;
+    }
+
+    .bc-field input {
+        width: 100%;
+        background: #191614;
+        border: 1px solid #51463c;
+        border-radius: 0;
+        color: #f2e9dd;
+        padding: 14px 15px;
+        font-size: 13px;
+        outline: none;
+    }
+
+    .bc-field input:focus {
+        border-color: #c4a36c;
+        box-shadow: none;
+    }
+
+    .bc-field input::placeholder {
+        color: #81766c;
+    }
+
+    .bc-field input::-webkit-calendar-picker-indicator {
+        filter: invert(1);
+    }
+
+    .bc-validation {
+        color: #d69c93;
+        font-size: 11px;
+        display: block;
+        margin-top: 6px;
+    }
+
+    .bc-submit {
+        display: block;
+        width: 100%;
+        padding: 17px;
+        border: 1px solid #e9e0d4;
+        background: #e9e0d4;
+        color: #171310;
+        font-size: 10px;
+        letter-spacing: 2px;
+        margin-top: 30px;
+        cursor: pointer;
+        transition: .25s;
+    }
+
+    .bc-submit:hover {
+        background: #c4a36c;
+        border-color: #c4a36c;
+    }
+
+    .bc-checkout-side {
+        border: 1px solid #51463c;
+        padding: 28px;
+        align-self: start;
+    }
+
+    .bc-side-title {
+        font-family: Georgia, serif;
+        font-size: 23px;
+        margin-bottom: 20px;
+    }
+
+    .bc-side-line {
+        border-top: 1px solid #51463c;
+        margin: 20px 0;
+    }
+
+    .bc-side-text {
+        color: #a99d90;
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .bc-back {
+        display: inline-block;
+        margin-top: 22px;
+        color: #c4a36c;
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-decoration: none;
+    }
+
+    .bc-back:hover {
+        color: #fff;
+    }
+
+    @@media(max-width: 768px) {
+        .bc-checkout {
+            padding: 40px 0 60px;
+        }
+
+        .bc-checkout-grid {
+            grid-template-columns: 1fr;
+            gap: 35px;
+        }
+    }
+</style>
+
+<section class="bc-checkout">
+    <div class="bc-checkout-inner">
+
+        <div class="bc-checkout-eyebrow">
+            BLACKCAT ATELIER / FINAL STEP
+        </div>
+
+        <h1 class="bc-checkout-title">
+            Complete Your Order.
+        </h1>
+
+        <p class="bc-checkout-desc">
+            Almost yours. Please provide your delivery information below.
+        </p>
+
+        <div class="bc-checkout-grid">
+
+            <div>
+                <h2 class="bc-section-title">
+                    Delivery Information
+                </h2>
+
+                <form asp-action="Checkout" method="post">
+
+                    <div asp-validation-summary="All"
+                         class="bc-validation">
+                    </div>
+
+                    <div class="bc-field">
+                        <label asp-for="Name">Full Name</label>
+                        <input asp-for="Name"
+                               class="form-control"
+                               placeholder="Enter your full name"
+                               autocomplete="name" />
+                        <span asp-validation-for="Name"
+                              class="bc-validation"></span>
+                    </div>
+
+                    <div class="bc-field">
+                        <label asp-for="Email">Email Address</label>
+                        <input asp-for="Email"
+                               type="email"
+                               class="form-control"
+                               placeholder="example@email.com"
+                               autocomplete="email" />
+                        <span asp-validation-for="Email"
+                              class="bc-validation"></span>
+                    </div>
+
+                    <div class="bc-field">
+                        <label asp-for="Mobile">Phone Number</label>
+                        <input asp-for="Mobile"
+                               type="tel"
+                               class="form-control"
+                               placeholder="Enter your phone number"
+                               autocomplete="tel" />
+                        <span asp-validation-for="Mobile"
+                              class="bc-validation"></span>
+                    </div>
+
+                    <div class="bc-field">
+                        <label asp-for="Address">Delivery Address</label>
+                        <input asp-for="Address"
+                               class="form-control"
+                               placeholder="Street, ward, district, city"
+                               autocomplete="street-address" />
+                        <span asp-validation-for="Address"
+                              class="bc-validation"></span>
+                    </div>
+
+                    <div class="bc-field">
+                        <label for="ReleaseDate">
+                            Preferred Delivery Date
+                        </label>
+                        <input asp-for="ReleaseDate"
+                               type="date"
+                               class="form-control" />
+                        <span asp-validation-for="ReleaseDate"
+                              class="bc-validation"></span>
+                    </div>
+
+                    <button type="submit" class="bc-submit">
+                        CONFIRM MY ORDER ↗
+                    </button>
+
+                </form>
+
+                <a asp-action="Cart" class="bc-back">
+                    ← RETURN TO SHOPPING BAG
+                </a>
+            </div>
+
+            <aside class="bc-checkout-side">
+
+                <div class="bc-checkout-eyebrow">
+                    THE BLACKCAT EXPERIENCE
+                </div>
+
+                <h2 class="bc-side-title">
+                    A Piece of Your Identity.
+                </h2>
+
+                <p class="bc-side-text">
+                    Every BLACKCAT piece is selected for those
+                    who express themselves differently.
+                </p>
+
+                <div class="bc-side-line"></div>
+
+                <div class="bc-checkout-eyebrow">
+                    ORDER INFORMATION
+                </div>
+
+                <p class="bc-side-text" style="margin-top:15px;">
+                    Your order details will be recorded after
+                    successful submission.
+                </p>
+
+                <div class="bc-side-line"></div>
+
+                <div class="bc-checkout-eyebrow">
+                    BLACKCAT ATELIER
+                </div>
+
+                <p class="bc-side-text" style="margin-top:12px;">
+                    THE ART OF DARKNESS.<br />
+                    THE ART OF BEING DIFFERENT.
+                </p>
+
+            </aside>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

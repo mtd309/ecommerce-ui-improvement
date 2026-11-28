@@ -1,3 +1,141 @@
+
 @model Movie
-@{ ViewData["Title"] = Model.Title; }
-<div class="row g-4"><div class="col-md-6"><img class="detail-image" src="@Model.PicturePath" alt="@Model.Title" /></div><div class="col-md-6"><small class="eyebrow">BLACKCAT ARCHIVE</small><h1 class="serif">@Model.Title</h1><p>@Model.Summary</p><p>Thể loại: @Model.GenreObj?.Name</p><h3>@Model.Price.ToString("N0") ₫</h3><p>Đánh giá: @Model.Rated/5</p><a class="btn btn-dark" asp-action="AddToCart" asp-route-id="@Model.ID">Thêm vào giỏ</a> <a asp-action="Index">Quay lại</a></div></div>
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="bc-detail-page">
+
+    <!-- Breadcrumb -->
+    <div class="bc-detail-breadcrumb">
+        <a asp-action="Index">HOME</a>
+        <span>/</span>
+        <span>THE ARCHIVE</span>
+        <span>/</span>
+        <span>@Model.Title</span>
+    </div>
+
+    <!-- Product detail -->
+    <div class="bc-detail-layout">
+
+        <!-- LEFT: PRODUCT IMAGE -->
+        <div class="bc-detail-visual">
+
+            <div class="bc-detail-image-frame">
+
+                <span class="bc-image-label">
+                    BLACKCAT ARCHIVE · 001
+                </span>
+
+                <img
+                    src="@(string.IsNullOrWhiteSpace(Model.PicturePath)
+                        ? "/images/no-image.jpg"
+                        : Model.PicturePath)"
+                    alt="@Model.Title"
+                    class="bc-detail-image"
+                />
+
+                <span class="bc-image-index">FIG. 001</span>
+
+            </div>
+
+            <div class="bc-detail-image-caption">
+                <span>AN EXPRESSION OF PERSONAL STYLE</span>
+                <span>BLACKCAT ATELIER ✦</span>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: PRODUCT INFORMATION -->
+        <div class="bc-detail-info">
+
+            <div class="bc-detail-topline">
+                <span>THE BLACKCAT COLLECTION</span>
+                <span>NO. @Model.ID.ToString("000")</span>
+            </div>
+
+            <span class="bc-detail-category">
+                @(Model.GenreObj?.Name ?? "BLACKCAT COLLECTION")
+            </span>
+
+            <h1 class="bc-detail-title">
+                @Model.Title
+            </h1>
+
+            <div class="bc-detail-rating">
+                <span class="rating-stars">★★★★★</span>
+                <span>@Model.Rated / 5</span>
+            </div>
+
+            <div class="bc-detail-divider"></div>
+
+            <div class="bc-detail-price">
+                <small>PRICE</small>
+                <strong>@Model.Price.ToString("N0") ₫</strong>
+            </div>
+
+            <div class="bc-detail-description">
+                <span>THE STORY BEHIND THE PIECE</span>
+
+                <p>
+                    @(string.IsNullOrWhiteSpace(Model.Summary)
+                        ? "A distinctive piece curated by BLACKCAT. Discover your own expression of personal style."
+                        : Model.Summary)
+                </p>
+            </div>
+
+            <div class="bc-detail-spec">
+                <div>
+                    <span>COLLECTION</span>
+                    <strong>BLACKCAT ATELIER</strong>
+                </div>
+
+                <div>
+                    <span>CATEGORY</span>
+                    <strong>@(Model.GenreObj?.Name ?? "UNCLASSIFIED")</strong>
+                </div>
+
+                <div>
+                    <span>PRODUCT CODE</span>
+                    <strong>BC-@Model.ID.ToString("000")</strong>
+                </div>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="bc-detail-actions">
+
+                <a asp-action="AddToCart"
+                   asp-route-id="@Model.ID"
+                   class="bc-add-to-bag">
+                    ADD TO BAG
+                    <span>↗</span>
+                </a>
+
+                <a asp-action="Index"
+                   class="bc-back-button">
+                    ← BACK TO ARCHIVE
+                </a>
+
+            </div>
+
+            <div class="bc-detail-note">
+                <span>✦</span>
+                <p>
+                    Wear what makes you different.
+                    Never dress to disappear.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bottom editorial -->
+    <div class="bc-detail-bottom">
+        <span>BLACKCAT ATELIER · 2026</span>
+        <span>THE ART OF BEING DIFFERENT</span>
+        <span>EST. IN THE DARK ✦</span>
+    </div>
+
+</section>
